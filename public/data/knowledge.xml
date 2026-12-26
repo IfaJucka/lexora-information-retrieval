@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<knowledgeBase name="Lexora Information Retrieval Corpus" course="BAI515B" version="1.0">
+  <record id="IR-001">
+    <question>What is Information Retrieval and how does it differ from database retrieval?</question>
+    <answer>Information Retrieval (IR) is the discipline of finding unstructured or semi-structured material—typically text documents—that satisfies an information need from within large collections. Unlike traditional relational database retrieval, which relies on strict schemas, structured SQL queries, and exact matching to return deterministic rows, IR works with natural-language queries and produces ranked lists of results ordered by estimated relevance. Because human language is ambiguous, IR systems account for partial matches, term weighting, synonyms, and statistical similarity rather than requiring exact field equality.</answer>
+    <category>Foundations</category>
+    <keywords>information retrieval, unstructured data, relevance, ranking, database comparison, information need, BAI515B</keywords>
+  </record>
+
+  <record id="IR-002">
+    <question>How do modern search engines work at a high level?</question>
+    <answer>Modern search engines discover, organize, and retrieve information across billions of web pages through three interconnected phases: crawling, indexing, and querying. First, automated crawlers fetch pages across hyperlinks and respect site policies. Second, parsing and indexing pipelines extract clean text, identify terms, compute statistics, and store mappings inside distributed inverted indexes. Third, when a user submits a query, the retrieval engine parses the input, fetches candidate documents from the index, scores them using lexical, link-based, and machine-learned ranking signals, and renders a ranked list of snippets and URLs within milliseconds.</answer>
+    <category>Web Search</category>
+    <keywords>search engines, crawling, indexing, querying, web pages, retrieval pipeline, snippets, ranking</keywords>
+  </record>
+
+  <record id="IR-003">
+    <question>What are the core components of a search engine architecture?</question>
+    <answer>A classic search engine architecture separates offline collection processing from online query serving. The offline pipeline includes a web crawler with a URL frontier, a document store, a text parser and linguistic analyzer (tokenization, normalization, stop-word handling, stemming), a link analyzer, and an indexer that builds inverted indexes and auxiliary metadata. The online pipeline includes a query processor (spell correction, query expansion, parsing), a retrieval and scoring engine that intersects posting lists and ranks candidates, a snippet generator, and a caching layer to serve frequent queries with low latency.</answer>
+    <category>Web Search</category>
+    <keywords>search engine architecture, crawler, URL frontier, indexer, query processor, posting lists, caching, offline pipeline</keywords>
+  </record>
+
+  <record id="IR-004">
+    <question>What is crawling in an Information Retrieval system?</question>
+    <answer>Crawling is the automated discovery and fetching of content from a network or repository so that it can be processed and indexed. Starting from a curated set of seed URLs, a crawler downloads a page, extracts its outgoing hyperlinks, filters out duplicates or disallowed destinations, and queues newly discovered links for future visits. Crawlers are foundational to web search, enterprise intranets, and digital libraries because they continuously refresh the corpus by detecting newly published pages, content updates, and removed resources.</answer>
+    <category>Web Search</category>
+    <keywords>crawling, seed URLs, hyperlinks, discovery, corpus refresh, duplicate detection, fetcher, spider</keywords>
+  </record>
+
+  <record id="IR-005">
+    <question>What is indexing and why is it essential for fast retrieval?</question>
+    <answer>Indexing is the offline process of transforming raw documents into structured data formats optimized for rapid lookup during query time. Scanning every document sequentially on each user query takes linear time proportional to the entire corpus size, which is impractical for large collections. By precomputing mappings from terms to the documents and positions where they occur, an index reduces lookup work to only the subset of documents that actually contain the query terms. Effective indexing also captures term frequencies, field weights, and document lengths needed for fast ranking calculations.</answer>
+    <category>Indexing &amp; Data Structures</category>
+    <keywords>indexing, offline preprocessing, fast lookup, term frequency, document length, scalability, search performance</keywords>
+  </record>
+
+  <record id="IR-006">
+    <question>What is tokenization in text processing for Information Retrieval?</question>
+    <answer>Tokenization is the task of splitting a continuous stream of raw character text into discrete, meaningful units called tokens—usually words, numbers, or phrases—while handling punctuation, whitespace, hyphens, apostrophes, and abbreviations. Decisions made during tokenization directly influence what queries can match. For example, deciding whether to split "C++" or preserve "e-mail" and "U.S.A." determines how accurately the index represents technical terms and proper nouns. Consistent tokenization must be applied to both indexed documents and incoming user queries to ensure vocabulary alignment.</answer>
+    <category>Text Processing</category>
+    <keywords>tokenization, tokens, text segmentation, punctuation, normalization, vocabulary alignment, preprocessing</keywords>
+  </record>
+
+  <record id="IR-007">
+    <question>What are stop words and why are they often removed?</question>
+    <answer>Stop words are extremely common function words—such as "the", "is", "in", "and", "of", and "to"—that occur in nearly every document of a collection and carry very little topical discrimination on their own. Removing stop words reduces index size, speeds up query evaluation, and prevents high-frequency filler terms from adding noise to similarity calculations. However, modern engines handle stop words selectively because exact phrase queries like "to be or not to be" or titles like "The Who" depend on retaining them, and weighting schemes like IDF naturally diminish their influence.</answer>
+    <category>Text Processing</category>
+    <keywords>stop words, function words, noise reduction, index compression, preprocessing, phrase queries, IDF</keywords>
+  </record>
+
+  <record id="IR-008">
+    <question>What is stemming and how does it improve recall?</question>
+    <answer>Stemming is a heuristic, rule-based normalization technique that strips common prefixes and suffixes from words to map morphological variants to a shared root form called a stem. Using algorithms such as the Porter or Snowball stemmer, words like "retrieval", "retrieving", "retrieved", and "retrieves" may all be reduced to "retriev". Because stems need not be valid dictionary words, stemming is fast and lightweight. It improves recall by allowing a query for one inflection to match documents using another, though aggressive stemming can occasionally hurt precision through over-stemming (merging unrelated words).</answer>
+    <category>Text Processing</category>
+    <keywords>stemming, Porter stemmer, Snowball, morphological variants, suffix stripping, recall, over-stemming, normalization</keywords>
+  </record>
+
+  <record id="IR-009">
+    <question>What is lemmatization and how does it differ from stemming?</question>
+    <answer>Lemmatization uses vocabulary lookup and morphological analysis—often informed by part-of-speech (POS) tagging—to convert inflected word forms into their canonical dictionary base form, known as a lemma. Unlike stemming, which blindly chops off word endings and can produce non-words like "comput" or "studi", lemmatization accurately maps "better" to "good", "studies" to "study", and "running" (verb) to "run". As a result, lemmatization generally preserves meaning and produces cleaner index terms than stemming, at the cost of higher computational complexity and dependence on linguistic dictionaries.</answer>
+    <category>Text Processing</category>
+    <keywords>lemmatization, lemma, dictionary form, part-of-speech, morphological analysis, stemming comparison, NLP</keywords>
+  </record>
+
+  <record id="IR-010">
+    <question>What is an inverted index and how is it structured?</question>
+    <answer>An inverted index is the core data structure of modern text search engines, mapping every unique normalized term in the corpus (the dictionary or vocabulary) to a postings list of documents containing that term. Each posting typically stores a document ID, the term's frequency inside that document, and optionally the word positions for phrase and proximity queries. Storing postings sorted by document ID enables fast merge-based intersection for multi-term queries and supports efficient compression techniques such as gap encoding and variable-byte encoding.</answer>
+    <category>Indexing &amp; Data Structures</category>
+    <keywords>inverted index, dictionary, vocabulary, postings list, document ID, term positions, phrase queries, compression</keywords>
+  </record>
+
+  <record id="IR-011">
+    <question>What is TF-IDF and how does it weight term importance?</question>
+    <answer>TF-IDF (Term Frequency–Inverse Document Frequency) is a statistical weighting scheme that measures how important a term is to a specific document relative to an entire collection. Term Frequency (TF) rewards terms that appear often within a document, indicating topical focus. Inverse Document Frequency (IDF), defined as log(N / DF(t)) where N is the total number of documents and DF(t) is the number of documents containing term t, penalizes common terms that appear everywhere and boosts rare, discriminative terms. Multiplying TF by IDF yields high weights for words that are frequent in one document yet selective across the corpus.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>TF-IDF, term frequency, inverse document frequency, term weighting, discriminative terms, corpus statistics, log</keywords>
+  </record>
+
+  <record id="IR-012">
+    <question>What is Cosine Similarity and why is it used in Information Retrieval?</question>
+    <answer>Cosine Similarity measures the cosine of the angle between two non-zero vectors in a multi-dimensional term space, calculated as their dot product divided by the product of their Euclidean magnitudes: (A · B) / (||A|| × ||B||). Ranging from 0 (completely orthogonal, no shared terms) to 1 (identical term direction) for non-negative TF-IDF weights, cosine similarity focuses on directional alignment rather than vector length. This built-in length normalization makes it ideal for IR because a concise, highly relevant paragraph and a longer comprehensive article discussing the same topic can both achieve high similarity scores without unfairly favoring long documents.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>cosine similarity, dot product, Euclidean norm, vector angle, length normalization, similarity score, TF-IDF</keywords>
+  </record>
+
+  <record id="IR-013">
+    <question>What is Precision in evaluating Information Retrieval systems?</question>
+    <answer>Precision measures the exactness or purity of retrieval results by computing the fraction of retrieved documents that are actually relevant to the user's information need: Precision = |Relevant ∩ Retrieved| / |Retrieved|. A system with high precision returns very few irrelevant or noisy results, which is especially valuable when users only examine the top page of results (measured as Precision@K). Precision alone does not reveal how many relevant documents were missed, so it is almost always reported alongside recall to provide a balanced picture of retrieval quality.</answer>
+    <category>Evaluation Metrics</category>
+    <keywords>precision, evaluation, relevant documents, retrieved documents, precision at K, exactness, quality metric</keywords>
+  </record>
+
+  <record id="IR-014">
+    <question>What is Recall in Information Retrieval evaluation?</question>
+    <answer>Recall measures the completeness of retrieval results by calculating the fraction of all relevant documents in the entire collection that the system successfully retrieved: Recall = |Relevant ∩ Retrieved| / |Relevant|. High recall is critical in domains such as legal discovery, medical literature reviews, and patent search, where missing a single important document can have serious consequences. Because retrieving more documents tends to raise recall while simultaneously dragging in irrelevant items, recall typically exhibits an inverse trade-off with precision.</answer>
+    <category>Evaluation Metrics</category>
+    <keywords>recall, completeness, sensitivity, precision-recall tradeoff, relevant set, legal search, evaluation metric</keywords>
+  </record>
+
+  <record id="IR-015">
+    <question>What is the F-measure (F1 score) and when should it be used?</question>
+    <answer>The F-measure combines precision and recall into a single harmonic mean so that both metrics must be strong for the overall score to be high. The balanced F1 score is defined as F1 = 2 × (Precision × Recall) / (Precision + Recall). Using the harmonic mean rather than a simple arithmetic average strongly penalizes extreme imbalances—for instance, a trivial system that returns every document achieves 100% recall but tiny precision, resulting in a very low F1 score. The generalized F-beta measure introduces a weight parameter beta when a task prioritizes recall over precision (or vice versa).</answer>
+    <category>Evaluation Metrics</category>
+    <keywords>F-measure, F1 score, harmonic mean, precision, recall, F-beta, evaluation metric, balanced score</keywords>
+  </record>
+
+  <record id="IR-016">
+    <question>What is the Boolean Retrieval model and what are its limitations?</question>
+    <answer>The Boolean Retrieval model represents documents as binary sets of terms and evaluates queries expressed with logical operators AND, OR, and NOT using set intersection, union, and complement. It is exact, predictable, fast to execute over inverted index postings lists, and still heavily used in legal databases, library catalogs, and structured filters. Its main limitations are that it produces unranked results (every matching document is treated as equally good), assigns no partial credit for near-matches, ignores term frequency, and can overwhelm users with either zero results or thousands of unordered hits.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>boolean retrieval, AND OR NOT, exact match, set operations, binary model, unranked results, limitations</keywords>
+  </record>
+
+  <record id="IR-017">
+    <question>What is the Vector Space Model (VSM) in Information Retrieval?</question>
+    <answer>The Vector Space Model, pioneered by Gerard Salton, represents both documents and queries as algebraic vectors in a high-dimensional space where each axis corresponds to a unique vocabulary term. Vector coordinates hold continuous weights—most commonly TF-IDF values—rather than binary presence indicators. This geometric abstraction naturally supports partial matching, term importance weighting, and ranked retrieval by measuring the similarity (typically cosine similarity) between a query vector and every candidate document vector. Its main weakness is the bag-of-words assumption, which treats terms as independent and ignores word order and synonymy.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>vector space model, VSM, Gerard Salton, bag of words, term vectors, TF-IDF, cosine similarity, partial match</keywords>
+  </record>
+
+  <record id="IR-018">
+    <question>How does the PageRank algorithm measure web page authority?</question>
+    <answer>PageRank is a link-analysis algorithm developed by Larry Page and Sergey Brin that estimates the global importance or authority of a web page based on the hyperlink graph of the web. It models a random surfer who clicks outgoing links uniformly at random or occasionally jumps to any page with probability (1 − d), where d is the damping factor (commonly 0.85). A page receives a high PageRank when many pages link to it—and especially when other authoritative pages with few outgoing links point to it. Unlike TF-IDF, PageRank is query-independent and complements textual relevance signals.</answer>
+    <category>Web Search</category>
+    <keywords>PageRank, link analysis, random surfer, damping factor, authority, hyperlink graph, query-independent, web graph</keywords>
+  </record>
+
+  <record id="IR-019">
+    <question>What are the major engineering challenges in large-scale web crawling?</question>
+    <answer>Web crawling at scale requires balancing coverage, freshness, and politeness while resisting adversarial traps. Crawlers must obey robots.txt directives and rate-limit requests per host so they do not overload origin servers (politeness). They must detect infinite calendar or session-ID URLs known as spider traps, identify near-duplicate pages using techniques like SimHash or shingling, handle DNS latency efficiently, and manage billions of URLs in distributed priority frontiers that re-crawl frequently changing news pages more often than static archives.</answer>
+    <category>Web Search</category>
+    <keywords>web crawling, robots.txt, politeness, spider traps, near-duplicates, SimHash, shingling, distributed frontier, freshness</keywords>
+  </record>
+
+  <record id="IR-020">
+    <question>What is a Suffix Tree and how is it used for pattern matching?</question>
+    <answer>A suffix tree is a compressed trie containing every suffix of a given text string (terminated by a unique sentinel symbol such as $). Because all suffixes share common prefixes along tree edges, a suffix tree can be constructed in linear O(n) time using Ukkonen's algorithm and supports exact substring searches of length m in O(m) time, independent of the text size. In Information Retrieval and bioinformatics, suffix trees enable fast wildcard matching, longest repeated substring discovery, and phrase queries without restricting indexing to predefined word boundaries—though their pointer overhead consumes substantial memory.</answer>
+    <category>Indexing &amp; Data Structures</category>
+    <keywords>suffix tree, compressed trie, substring search, Ukkonen algorithm, pattern matching, wildcard, memory overhead</keywords>
+  </record>
+
+  <record id="IR-021">
+    <question>What is a Suffix Array and why is it often preferred over a Suffix Tree?</question>
+    <answer>A suffix array is a space-efficient data structure that stores the starting indices of all suffixes of a string sorted in lexicographical order. By replacing complex tree nodes and child pointers with a flat integer array (optionally paired with a Longest Common Prefix, or LCP, array), suffix arrays require drastically less memory than suffix trees while still enabling binary-search substring lookup in O(m log n) time—or O(m + log n) with LCP acceleration. Their cache-friendly sequential memory layout makes them widely favored in large-scale text indexing and sequence analysis.</answer>
+    <category>Indexing &amp; Data Structures</category>
+    <keywords>suffix array, lexicographical order, LCP array, binary search, memory efficiency, cache locality, pattern matching</keywords>
+  </record>
+
+  <record id="IR-022">
+    <question>What happens during query processing in an Information Retrieval engine?</question>
+    <answer>Query processing transforms a user's raw natural-language input into an optimized internal representation that matches the index and maximizes retrieval quality. Typical steps include normalization (lowercasing, punctuation stripping, tokenization, stop-word filtering), optional spelling correction and query expansion (adding synonyms or morphological variants), query parsing for Boolean or phrase operators, and retrieval plan optimization—such as ordering posting-list intersections from the rarest term to the most common to minimize intermediate candidate sets before scoring and ranking.</answer>
+    <category>Foundations</category>
+    <keywords>query processing, query optimization, spell correction, query expansion, normalization, postings intersection, rarest term first</keywords>
+  </record>
+
+  <record id="IR-023">
+    <question>What is Information Extraction and how does it relate to Information Retrieval?</question>
+    <answer>Information Extraction (IE) automatically identifies and pulls structured facts—such as named entities (people, organizations, dates, locations), relationships, and events—out of unstructured text documents. Whereas Information Retrieval locates relevant documents for a query and leaves reading comprehension to the user, Information Extraction turns the text inside those documents into structured fields, knowledge graphs, or database tables. Modern intelligent systems combine both: IR quickly narrows a massive corpus down to candidate passages, and IE extracts precise factual answers from them.</answer>
+    <category>Foundations</category>
+    <keywords>information extraction, named entity recognition, relation extraction, structured facts, knowledge graph, unstructured text</keywords>
+  </record>
+
+  <record id="IR-024">
+    <question>What is XML and why is it valuable for structured Information Retrieval?</question>
+    <answer>XML (Extensible Markup Language) is a human-readable, self-describing markup format that organizes data in a hierarchical tree of nested custom elements and attributes. In Information Retrieval, XML enables structure-aware search: instead of treating a record as one flat blob of words, a retrieval engine can parse distinct semantic fields such as question, answer, category, and keywords using standard tools like DOMParser. This allows targeted field weighting, metadata filtering, clean validation against schemas, and interoperable data exchange across browsers and academic applications without needing a database server.</answer>
+    <category>Structured Information</category>
+    <keywords>XML, extensible markup language, DOMParser, hierarchical tree, structured data, field weighting, metadata, interoperability</keywords>
+  </record>
+
+  <record id="IR-025">
+    <question>What are ranking algorithms and what signals do they combine?</question>
+    <answer>Ranking algorithms assign numerical relevance scores to candidate documents so that the most useful answers appear at the top of search results. Classic lexical ranking functions—like TF-IDF with Cosine Similarity and Okapi BM25—score documents using term frequency, inverse document frequency, document length normalization, and field matches. Advanced web ranking algorithms combine those content signals with link authority (such as PageRank), freshness, click-through feedback, phrase proximity, and Learning-to-Rank (LTR) models trained on human relevance judgments to optimize overall user satisfaction.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>ranking algorithms, relevance score, TF-IDF, BM25, PageRank, Learning to Rank, proximity, freshness, top results</keywords>
+  </record>
+
+  <record id="IR-026">
+    <question>What is Okapi BM25 and how does it improve upon standard TF-IDF?</question>
+    <answer>Okapi BM25 is a widely used probabilistic ranking function derived from the Binary Independence Model that refines basic TF-IDF with two key enhancements: term-frequency saturation and tunable document-length normalization. In raw TF-IDF, repeating a keyword 50 times gives linearly inflated weight, whereas BM25 applies a saturation parameter (k1) so additional occurrences yield diminishing returns. It also compares each document's length against the average corpus length using a parameter (b), ensuring concise, focused answers are ranked fairly alongside longer reference articles.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>BM25, Okapi BM25, probabilistic retrieval, term frequency saturation, document length normalization, k1 parameter, b parameter</keywords>
+  </record>
+
+  <record id="IR-027">
+    <question>What are Zipf's Law and Heaps' Law in text collections?</question>
+    <answer>Zipf's Law and Heaps' Law are two empirical statistical laws that govern natural-language corpora and directly guide IR index design. Zipf's Law states that a term's frequency is roughly inversely proportional to its frequency rank: a handful of stop words dominate the corpus while a huge tail of rare words appears only once or twice, which explains why stop-word lists and IDF weighting work so well. Heaps' Law models vocabulary growth as a power function of collection size, helping engineers estimate dictionary memory requirements as a corpus expands.</answer>
+    <category>Text Processing</category>
+    <keywords>Zipf law, Heaps law, empirical distribution, vocabulary growth, term rank, rare words, corpus statistics, index sizing</keywords>
+  </record>
+
+  <record id="IR-028">
+    <question>What is Mean Average Precision (MAP) for evaluating ranked lists?</question>
+    <answer>Mean Average Precision (MAP) is a single summary metric for evaluating ranked retrieval quality across an entire benchmark set of queries. For a single query, Average Precision (AP) computes the precision at the rank of every relevant document retrieved and averages those values—rewarding systems that place relevant answers high in the ranking. MAP is simply the arithmetic mean of AP scores across all test queries. Because it considers both ranking order and recall together, MAP is a standard academic benchmark metric for comparing IR algorithms like TF-IDF, BM25, and vector-space variants.</answer>
+    <category>Evaluation Metrics</category>
+    <keywords>Mean Average Precision, MAP, average precision, ranked evaluation, benchmark, ranking order, academic evaluation</keywords>
+  </record>
+</knowledgeBase>

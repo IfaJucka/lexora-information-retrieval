@@ -31,11 +31,11 @@ Lexora addresses this gap by combining a human-readable, structured XML knowledg
 
 ## Features
 
-- **Real XML-Based Retrieval:** Loads 28 curated Information Retrieval records from `public/data/knowledge.xml` via `fetch` and `DOMParser` with full structural validation and error handling.
+- **Real XML-Based Retrieval:** Loads 33 curated Information Retrieval records from `public/data/knowledge.xml` via `fetch` and `DOMParser` with full structural validation and error handling.
 - **Deterministic TF-IDF & Cosine Similarity Engine:** Computes normalized term frequency, natural-log IDF, sparse TF-IDF vectors, Euclidean magnitudes, dot products, and exact cosine similarity in real time.
 - **Explainable Search Results:** Features the highest-ranked result prominently and provides an expandable **"Why this result?"** breakdown showing every matched term's TF, DF, IDF, TF-IDF weights, and dot-product contribution.
 - **Configurable Relevance Threshold:** Adjust the minimum Cosine Similarity slider live on the Search Results page (`0.00` to `0.50`) to observe precision/recall filtering in action.
-- **Explore Knowledge Library:** Browse all 28 XML records, filter by keyword or category, and open complete entries in an editorial reader modal.
+- **Explore Knowledge Library:** Browse all 33 XML records, filter by keyword or category, and open complete entries in an editorial reader modal.
 - **Interactive "How It Works" Lab:** Visual 7-step retrieval workflow, formatted mathematical equations, concept glossary, and a live preprocessing & IDF inspector connected to the real corpus.
 - **Live Session Analytics:** Tracks total XML records loaded, searches executed, latest results returned, and average response latency (measured with `performance.now()`).
 - **Session History & Dual Themes:** Retains recent searches during the current session and toggles smoothly between warm paper light mode and deep espresso dark mode.
@@ -61,7 +61,7 @@ Lexora addresses this gap by combining a human-readable, structured XML knowledg
 lexora-information-retrieval/
 ├── public/
 │   ├── data/
-│   │   └── knowledge.xml          # 28 curated IR Q&A records (BAI515B)
+│   │   └── knowledge.xml          # 33 curated IR Q&A records (BAI515B)
 │   └── favicon.svg                # Minimal Lexora book/search icon
 ├── src/
 │   ├── components/                # Reusable editorial UI components

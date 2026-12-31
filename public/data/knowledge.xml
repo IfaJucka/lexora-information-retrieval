@@ -195,4 +195,39 @@
     <category>Evaluation Metrics</category>
     <keywords>Mean Average Precision, MAP, average precision, ranked evaluation, benchmark, ranking order, academic evaluation</keywords>
   </record>
+
+  <record id="IR-029">
+    <question>What is Relevance Feedback in Information Retrieval?</question>
+    <answer>Relevance Feedback is a technique in Information Retrieval where the system improves search results using information about which retrieved documents are relevant or irrelevant to the user's query. The user provides feedback on the initial results, and the system modifies the query to retrieve more useful documents. It helps improve retrieval effectiveness by making the search process more accurate.</answer>
+    <category>Retrieval Models &amp; Ranking</category>
+    <keywords>Relevance Feedback, User Feedback, Query Modification, Relevant Documents, Irrelevant Documents, Search Improvement</keywords>
+  </record>
+
+  <record id="IR-030">
+    <question>What is a Positional Index in Information Retrieval?</question>
+    <answer>A Positional Index is an advanced form of an inverted index that stores the positions of each term within a document along with the document identifiers. It helps the search system identify the exact order and proximity of words. Positional indexes are particularly useful for phrase queries, such as searching for an exact sequence of words, and proximity-based searching.</answer>
+    <category>Indexing &amp; Data Structures</category>
+    <keywords>Positional Index, Inverted Index, Term Position, Phrase Query, Proximity Search, Document Retrieval</keywords>
+  </record>
+
+  <record id="IR-031">
+    <question>What is Query Expansion in Information Retrieval?</question>
+    <answer>Query Expansion is a technique that improves a user's search query by adding related terms, synonyms, or alternative words. It helps the system retrieve relevant documents even when the exact words used in the query do not appear in the documents. Query expansion can be performed using thesauruses, relevance feedback, or other linguistic resources. Its main goal is to improve search effectiveness.</answer>
+    <category>Text Processing</category>
+    <keywords>Query Expansion, Search Query, Synonyms, Related Terms, Thesaurus, Relevance Feedback, Search Effectiveness</keywords>
+  </record>
+
+  <record id="IR-032">
+    <question>What is Normalized Discounted Cumulative Gain (NDCG) in Information Retrieval?</question>
+    <answer>Normalized Discounted Cumulative Gain (NDCG) is an evaluation metric used to measure the quality of ranked search results. It considers both the relevance of retrieved documents and their positions in the result list. Highly relevant documents appearing near the top receive greater importance. NDCG normalizes the Discounted Cumulative Gain (DCG) score using the ideal ranking, allowing retrieval systems to be compared. Its value generally ranges from 0 to 1, with 1 representing an ideal ranking.</answer>
+    <category>Evaluation Metrics</category>
+    <keywords>NDCG, Normalized Discounted Cumulative Gain, DCG, Ranking Evaluation, Relevance, Ideal Ranking, Search Quality</keywords>
+  </record>
+
+  <record id="IR-033">
+    <question>What is Federated Information Retrieval?</question>
+    <answer>Federated Information Retrieval is a process in which a search system retrieves information from multiple independent and distributed information sources. Instead of searching only one database or collection, the system sends queries to different sources, collects their results, and combines them into a unified ranked list. It helps users access information spread across different repositories without searching each source separately.</answer>
+    <category>Web Search</category>
+    <keywords>Federated Information Retrieval, Distributed Sources, Multiple Databases, Query Distribution, Result Merging, Search Engines</keywords>
+  </record>
 </knowledgeBase>

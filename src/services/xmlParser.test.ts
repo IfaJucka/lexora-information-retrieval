@@ -66,13 +66,20 @@ describe('xmlParser', () => {
     expect(() => parseKnowledgeXML(missingAnswer)).toThrow(/missing a valid <answer>/);
   });
 
-  it('parses the actual public/data/knowledge.xml dataset with >= 25 valid records', () => {
+  it('parses the actual public/data/knowledge.xml dataset with 33 unique valid records', () => {
     const xmlPath = resolve(process.cwd(), 'public/data/knowledge.xml');
     const xmlText = readFileSync(xmlPath, 'utf-8');
     const parsed = parseKnowledgeXML(xmlText);
 
     expect(parsed.metadata.course).toBe('BAI515B');
-    expect(parsed.records.length).toBeGreaterThanOrEqual(25);
+    expect(parsed.records).toHaveLength(33);
+    const ids = parsed.records.map((r) => r.id);
+    expect(new Set(ids).size).toBe(33);
+    expect(ids).toContain('IR-029');
+    expect(ids).toContain('IR-030');
+    expect(ids).toContain('IR-031');
+    expect(ids).toContain('IR-032');
+    expect(ids).toContain('IR-033');
     expect(parsed.records.every((r) => r.id && r.question && r.answer && r.keywords.length > 0)).toBe(
       true,
     );

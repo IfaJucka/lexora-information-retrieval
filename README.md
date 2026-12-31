@@ -31,7 +31,7 @@ Lexora addresses this gap by combining a human-readable, structured XML knowledg
 
 ## Features
 
-- **Real XML-Based Retrieval:** Loads 33 curated Information Retrieval records from `public/data/knowledge.xml` via `fetch` and `DOMParser` with full structural validation and error handling.
+- **Real XML-Based Retrieval:** Loads 33 curated Q&A records (28 Information Retrieval + 5 general knowledge) from `public/data/knowledge.xml` via `fetch` and `DOMParser` with full structural validation and error handling.
 - **Deterministic TF-IDF & Cosine Similarity Engine:** Computes normalized term frequency, natural-log IDF, sparse TF-IDF vectors, Euclidean magnitudes, dot products, and exact cosine similarity in real time.
 - **Explainable Search Results:** Features the highest-ranked result prominently and provides an expandable **"Why this result?"** breakdown showing every matched term's TF, DF, IDF, TF-IDF weights, and dot-product contribution.
 - **Configurable Relevance Threshold:** Adjust the minimum Cosine Similarity slider live on the Search Results page (`0.00` to `0.50`) to observe precision/recall filtering in action.
@@ -61,7 +61,7 @@ Lexora addresses this gap by combining a human-readable, structured XML knowledg
 lexora-information-retrieval/
 ├── public/
 │   ├── data/
-│   │   └── knowledge.xml          # 33 curated IR Q&A records (BAI515B)
+│   │   └── knowledge.xml          # 33 curated Q&A records (28 IR + 5 GK)
 │   └── favicon.svg                # Minimal Lexora book/search icon
 ├── src/
 │   ├── components/                # Reusable editorial UI components

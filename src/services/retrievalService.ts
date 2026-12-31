@@ -24,6 +24,16 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     'Measuring system quality with Precision, Recall, F-measure, and Mean Average Precision.',
   'Structured Information':
     'Hierarchical XML storage, DOMParser extraction, and metadata-aware retrieval.',
+  'Politics & Governance':
+    'Parliamentary functions, democratic representation, lawmaking, and public accountability.',
+  'Environment & Climate':
+    'Climate change causes, environmental impacts, sustainability, and conservation practices.',
+  'Society & Media':
+    'Social media awareness, misinformation challenges, digital literacy, and fact checking.',
+  'Technology & Innovation':
+    'Artificial Intelligence transformations across education, healthcare, and daily life.',
+  'General Awareness & Safety':
+    'Emergency preparedness and practical safety steps during floods and earthquakes.',
 };
 
 /**

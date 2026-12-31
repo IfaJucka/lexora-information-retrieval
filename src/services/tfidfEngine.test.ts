@@ -134,26 +134,26 @@ describe('TFIDFIndex retrieval and ranking', () => {
     const suffixQuery = index.search('suffix array lexicographical LCP');
     expect(suffixQuery.results[0].record.id).toBe('IR-021');
 
-    // Verify all five newly added records (IR-029 to IR-033) are indexed and retrieved first
-    const relevanceFeedbackQuery = index.search('Relevance Feedback user feedback query modification');
-    expect(relevanceFeedbackQuery.results[0].record.id).toBe('IR-029');
-    expect(relevanceFeedbackQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
+    // Verify all five replaced general-knowledge records (IR-029 to IR-033) are indexed and retrieved first
+    const parliamentQuery = index.search('Parliament functions democratic country lawmaking');
+    expect(parliamentQuery.results[0].record.id).toBe('IR-029');
+    expect(parliamentQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
 
-    const positionalIndexQuery = index.search('Positional Index term position proximity search');
-    expect(positionalIndexQuery.results[0].record.id).toBe('IR-030');
-    expect(positionalIndexQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
+    const climateQuery = index.search('climate change greenhouse gases rising sea levels');
+    expect(climateQuery.results[0].record.id).toBe('IR-030');
+    expect(climateQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
 
-    const queryExpansionQuery = index.search('Query Expansion synonyms thesaurus alternative words');
-    expect(queryExpansionQuery.results[0].record.id).toBe('IR-031');
-    expect(queryExpansionQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
+    const socialMediaQuery = index.search('social media misinformation fake news fact checking');
+    expect(socialMediaQuery.results[0].record.id).toBe('IR-031');
+    expect(socialMediaQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
 
-    const ndcgQuery = index.search('Normalized Discounted Cumulative Gain NDCG DCG ideal ranking');
-    expect(ndcgQuery.results[0].record.id).toBe('IR-032');
-    expect(ndcgQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
+    const aiQuery = index.search('Artificial Intelligence education healthcare virtual assistants');
+    expect(aiQuery.results[0].record.id).toBe('IR-032');
+    expect(aiQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
 
-    const federatedQuery = index.search('Federated Information Retrieval distributed sources result merging');
-    expect(federatedQuery.results[0].record.id).toBe('IR-033');
-    expect(federatedQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
+    const disasterQuery = index.search('natural disasters floods earthquakes emergency kit');
+    expect(disasterQuery.results[0].record.id).toBe('IR-033');
+    expect(disasterQuery.results[0].cosineSimilarity).toBeGreaterThan(0);
 
     // Verify strictly non-increasing rank order
     for (let i = 1; i < tfidfQuery.results.length; i += 1) {

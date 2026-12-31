@@ -197,37 +197,37 @@
   </record>
 
   <record id="IR-029">
-    <question>What is Relevance Feedback in Information Retrieval?</question>
-    <answer>Relevance Feedback is a technique in Information Retrieval where the system improves search results using information about which retrieved documents are relevant or irrelevant to the user's query. The user provides feedback on the initial results, and the system modifies the query to retrieve more useful documents. It helps improve retrieval effectiveness by making the search process more accurate.</answer>
-    <category>Retrieval Models &amp; Ranking</category>
-    <keywords>Relevance Feedback, User Feedback, Query Modification, Relevant Documents, Irrelevant Documents, Search Improvement</keywords>
+    <question>What are the main functions and responsibilities of Parliament in a democratic country?</question>
+    <answer>Parliament is an important institution in a democratic country responsible for making laws, representing citizens, approving government budgets, and holding the government accountable. Members of Parliament discuss national issues, examine proposed policies, and raise public concerns. Parliament also plays an important role in ensuring transparency and maintaining democratic principles.</answer>
+    <category>Politics &amp; Governance</category>
+    <keywords>Parliament, Democracy, Government, Lawmaking, Legislation, Representation, Accountability, Public Policy</keywords>
   </record>
 
   <record id="IR-030">
-    <question>What is a Positional Index in Information Retrieval?</question>
-    <answer>A Positional Index is an advanced form of an inverted index that stores the positions of each term within a document along with the document identifiers. It helps the search system identify the exact order and proximity of words. Positional indexes are particularly useful for phrase queries, such as searching for an exact sequence of words, and proximity-based searching.</answer>
-    <category>Indexing &amp; Data Structures</category>
-    <keywords>Positional Index, Inverted Index, Term Position, Phrase Query, Proximity Search, Document Retrieval</keywords>
+    <question>What is climate change, and how does it affect the environment and human life?</question>
+    <answer>Climate change refers to long-term changes in Earth's temperatures and weather patterns. It is mainly driven today by human activities such as burning fossil fuels, deforestation, and industrial emissions. Its effects include rising temperatures, melting glaciers, rising sea levels, extreme weather events, water shortages, and damage to ecosystems. Climate change can also affect agriculture, human health, food security, and livelihoods. Reducing greenhouse gas emissions, protecting forests, and adopting sustainable practices can help address this challenge.</answer>
+    <category>Environment &amp; Climate</category>
+    <keywords>Climate Change, Global Warming, Environment, Greenhouse Gases, Deforestation, Rising Sea Levels, Sustainability, Pollution</keywords>
   </record>
 
   <record id="IR-031">
-    <question>What is Query Expansion in Information Retrieval?</question>
-    <answer>Query Expansion is a technique that improves a user's search query by adding related terms, synonyms, or alternative words. It helps the system retrieve relevant documents even when the exact words used in the query do not appear in the documents. Query expansion can be performed using thesauruses, relevance feedback, or other linguistic resources. Its main goal is to improve search effectiveness.</answer>
-    <category>Text Processing</category>
-    <keywords>Query Expansion, Search Query, Synonyms, Related Terms, Thesaurus, Relevance Feedback, Search Effectiveness</keywords>
+    <question>What is the role of social media in spreading awareness and misinformation?</question>
+    <answer>Social media plays an important role in sharing information, raising awareness, and connecting people across the world. It helps individuals learn about social issues, public events, health campaigns, and emergencies. However, false or misleading information can also spread quickly through these platforms. Misinformation may create confusion, influence public opinion, and cause unnecessary fear. Users should verify information through reliable sources, check publication dates, and avoid sharing unverified content.</answer>
+    <category>Society &amp; Media</category>
+    <keywords>Social Media, Awareness, Misinformation, Fake News, Communication, Digital Literacy, Public Opinion, Fact Checking</keywords>
   </record>
 
   <record id="IR-032">
-    <question>What is Normalized Discounted Cumulative Gain (NDCG) in Information Retrieval?</question>
-    <answer>Normalized Discounted Cumulative Gain (NDCG) is an evaluation metric used to measure the quality of ranked search results. It considers both the relevance of retrieved documents and their positions in the result list. Highly relevant documents appearing near the top receive greater importance. NDCG normalizes the Discounted Cumulative Gain (DCG) score using the ideal ranking, allowing retrieval systems to be compared. Its value generally ranges from 0 to 1, with 1 representing an ideal ranking.</answer>
-    <category>Evaluation Metrics</category>
-    <keywords>NDCG, Normalized Discounted Cumulative Gain, DCG, Ranking Evaluation, Relevance, Ideal Ranking, Search Quality</keywords>
+    <question>How is Artificial Intelligence changing education, healthcare, and everyday life?</question>
+    <answer>Artificial Intelligence is transforming many areas of daily life by helping computers perform tasks that normally require human intelligence. In education, AI supports personalized learning, automated assessments, and learning assistance. In healthcare, it helps analyse medical images, support diagnosis, and organize patient information. In everyday life, AI is used in virtual assistants, navigation, recommendation systems, and smart devices. Although AI provides many benefits, responsible use is important to address challenges such as privacy, bias, accuracy, and job-related changes.</answer>
+    <category>Technology &amp; Innovation</category>
+    <keywords>Artificial Intelligence, AI, Education, Healthcare, Automation, Machine Learning, Virtual Assistants, Technology</keywords>
   </record>
 
   <record id="IR-033">
-    <question>What is Federated Information Retrieval?</question>
-    <answer>Federated Information Retrieval is a process in which a search system retrieves information from multiple independent and distributed information sources. Instead of searching only one database or collection, the system sends queries to different sources, collects their results, and combines them into a unified ranked list. It helps users access information spread across different repositories without searching each source separately.</answer>
-    <category>Web Search</category>
-    <keywords>Federated Information Retrieval, Distributed Sources, Multiple Databases, Query Distribution, Result Merging, Search Engines</keywords>
+    <question>What steps should people take to stay safe during natural disasters such as floods and earthquakes?</question>
+    <answer>People should follow official warnings and emergency instructions during natural disasters. During floods, they should move to higher ground, avoid walking or driving through floodwater, and keep emergency supplies ready. During earthquakes, they should follow the Drop, Cover, and Hold On procedure, stay away from windows, and avoid elevators. An emergency kit containing drinking water, food, medicines, a flashlight, batteries, and important documents can be useful. After a disaster, people should avoid damaged buildings and follow instructions from emergency authorities.</answer>
+    <category>General Awareness &amp; Safety</category>
+    <keywords>Natural Disasters, Floods, Earthquakes, Emergency Preparedness, Disaster Management, Safety Measures, First Aid, Emergency Kit</keywords>
   </record>
 </knowledgeBase>
